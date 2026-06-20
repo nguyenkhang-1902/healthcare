@@ -1,0 +1,31 @@
+version: '3.9'
+
+# Override file for development environment
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+
+services:
+  airflow-webserver:
+    environment:
+      AIRFLOW__CORE__PARALLELISM: 2
+      AIRFLOW__CORE__DAG_CONCURRENCY: 1
+      AIRFLOW__CORE__MAX_ACTIVE_RUNS_PER_DAG: 1
+      AIRFLOW__LOGGING__LOG_LEVEL: DEBUG
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 2
+
+  airflow-scheduler:
+    environment:
+      AIRFLOW__CORE__PARALLELISM: 2
+      AIRFLOW__CORE__DAG_CONCURRENCY: 1
+      AIRFLOW__CORE__MAX_ACTIVE_RUNS_PER_DAG: 1
+      AIRFLOW__LOGGING__LOG_LEVEL: DEBUG
+
+  spark-pipeline:
+    environment:
+      SPARK_DRIVER_MEMORY: 2g
+      SPARK_EXECUTOR_MEMORY: 1g

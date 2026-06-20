@@ -1,0 +1,59 @@
+version: '3.9'
+
+# Override file for production environment
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+services:
+  airflow-webserver:
+    restart: always
+    environment:
+      AIRFLOW__CORE__PARALLELISM: 8
+      AIRFLOW__CORE__DAG_CONCURRENCY: 4
+      AIRFLOW__CORE__MAX_ACTIVE_RUNS_PER_DAG: 2
+      AIRFLOW__LOGGING__LOG_LEVEL: INFO
+    resources:
+      limits:
+        cpus: '2'
+        memory: 2G
+      reservations:
+        cpus: '1'
+        memory: 1G
+
+  airflow-scheduler:
+    restart: always
+    environment:
+      AIRFLOW__CORE__PARALLELISM: 8
+      AIRFLOW__CORE__DAG_CONCURRENCY: 4
+      AIRFLOW__CORE__MAX_ACTIVE_RUNS_PER_DAG: 2
+      AIRFLOW__LOGGING__LOG_LEVEL: INFO
+    resources:
+      limits:
+        cpus: '2'
+        memory: 2G
+      reservations:
+        cpus: '1'
+        memory: 1G
+
+  postgres:
+    restart: always
+    resources:
+      limits:
+        cpus: '1'
+        memory: 1G
+      reservations:
+        cpus: '0.5'
+        memory: 512M
+
+  spark-pipeline:
+    restart: unless-stopped
+    environment:
+      SPARK_DRIVER_MEMORY: 4g
+      SPARK_EXECUTOR_MEMORY: 2g
+      SPARK_LOCAL_IP: spark-pipeline
+    resources:
+      limits:
+        cpus: '4'
+        memory: 8G
+      reservations:
+        cpus: '2'
+        memory: 4G

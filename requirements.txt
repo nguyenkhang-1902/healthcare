@@ -1,0 +1,6 @@
+pyspark==3.5.1
+pandas==2.2.0
+apache-airflow==2.8.1
+apache-airflow-providers-apache-spark==4.11.3
+apache-airflow-providers-docker==3.9.1
+python-dotenv==1.0.0
